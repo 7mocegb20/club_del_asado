@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Club del Asado - Clima</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    /* Estilos específicos para la sección de clima */
+    .tarjeta-clima {
+      max-width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      background: linear-gradient(145deg, #fff3e6, #ffe6cc);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      font-size: 16px;
+      transition: transform 0.3s;
+    }
+
+    .tarjeta-clima:hover {
+      transform: scale(1.05);
+    }
+
+    .tarjeta-clima h3 {
+      margin-bottom: 15px;
+      color: #b22222;
+      font-size: 22px;
+    }
+
+    .tarjeta-clima p {
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+
+    .icono-clima {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="titulo-logo">
+        <h1>Club del Asado</h1>
+        <img src="img/logo.png" alt="Logo Club del Asado" class="logo">
+      </div>
+    </header>
+
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="empresa.html">EMPRESA</a>
+      <a href="productos.html">PRODUCTOS</a>
+      <a href="oferta.html">OFERTA DEL MES</a>
+      <a href="localizacion.html">LOCALIZACIÓN</a>
+      <a href="contacto.html">CONTACTO</a>
+      <a href="noticias.html">NOTICIAS</a>
+      <a href="clima.html">CLIMA</a>
+    </nav>
+
+    <main>
+      <h2>Clima en tu ciudad</h2>
+      <div id="clima" class="tarjeta-clima">
+        <p>Cargando clima...</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <p>© 2025 Club del Asado - Todos los derechos reservados</p>
+        <p>📞 0984443336 | 📧 <a href="mailto:fher-2003@hotmail.com">fher-2003@hotmail.com</a></p>
+        <p>
+          Síguenos en 
+          <a href="https://www.instagram.com" target="_blank">
+            <img src="img/instagram.jpg" alt="Instagram" class="icono-red">
+          </a>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const apiKey = "6cfca0544c53d9ed1c39c03ac13c015e"; // tu API Key de OpenWeather
+    const ciudad = "Quito";
+
+    async function obtenerClima() {
+      try {
+        const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${ciudad}&appid=${apiKey}&units=metric&lang=es`);
+        const data = await response.json();
+
+        const iconUrl = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+
+        document.getElementById("clima").innerHTML = `
+          <h3>${data.name}, ${data.sys.country}</h3>
+          <img src="${iconUrl}" alt="Icono de clima" class="icono-clima">
+          <p><strong>🌡️ Temperatura:</strong> ${data.main.temp} °C</p>
+          <p><strong>☁️ Condiciones:</strong> ${data.weather[0].description}</p>
+          <p><strong>💨 Viento:</strong> ${data.wind.speed} m/s</p>
+          <p><strong>💧 Humedad:</strong> ${data.main.humidity}%</p>
+        `;
+      } catch (error) {
+        document.getElementById("clima").innerHTML = "<p>No se pudo obtener el clima.</p>";
+      }
+    }
+
+    obtenerClima();
+  </script>
+</body>
+</html>

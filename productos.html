@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Club del Asado - Productos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="titulo-logo">
+        <h1>Club del Asado</h1>
+        <img src="img/logo.png" alt="Logo Club del Asado" class="logo">
+      </div>
+    </header>
+
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="empresa.html">EMPRESA</a>
+      <a href="productos.html">PRODUCTOS</a>
+      <a href="oferta.html">OFERTA DEL MES</a>
+      <a href="localizacion.html">LOCALIZACIÓN</a>
+      <a href="contacto.html">CONTACTO</a>
+      <a href="noticias.html">NOTICIAS</a>
+      <a href="clima.html">CLIMA</a>
+    </nav>
+
+    <main>
+      <section class="imagenes">
+        <img src="img/parrilla.jpg" alt="Parrilla">
+      </section>
+      <section class="texto">
+        <h2>Categorías de productos</h2>
+
+        <h3>1. Parrillas</h3>
+        <ul>
+          <li>Parrilla Compacta</li>
+          <li>Parrilla a Leña</li>
+          <li>Parrilla Plegable</li>
+        </ul>
+
+        <h3>2. Cuchillos y Utensilios</h3>
+        <ul>
+          <li>Set de cuchillos</li>
+          <li>Pinzas de acero</li>
+          <li>Termómetro digital</li>
+        </ul>
+
+        <h3>3. Combustibles</h3>
+        <ul>
+          <li>Carbón vegetal premium</li>
+          <li>Leña seca</li>
+          <li>Briquetas ecológicas</li>
+        </ul>
+
+        <h3>4. Accesorios</h3>
+        <ul>
+          <li>Delantales personalizados</li>
+          <li>Tablas de picar</li>
+          <li>Kits de encendido</li>
+        </ul>
+      </section>
+      <section class="texto">
+        <h2>Gestión de productos</h2>
+      
+        <input type="text" id="nuevoProducto" placeholder="Nombre del producto">
+        <button id="agregarProducto">Agregar</button>
+      
+        <table border="1" id="tablaProductos" style="margin-top: 10px; width: 100%;">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>      
+    </main>
+  </div>
+    <footer>
+  <div class="footer-container">
+    <p>© 2025 Club del Asado - Todos los derechos reservados</p>
+    <p>📞 0984443336 | 📧 <a href="mailto:fher-2003@hotmail.com">fher-2003@hotmail.com</a></p>
+    <p>
+      Síguenos en 
+      <a href="https://www.instagram.com" target="_blank">
+        <img src="img/instagram.jpg" alt="Instagram" class="icono-red" width="17">
+      </a>
+    </p>
+  </div>
+</footer>
+  <script src="js/productos.js"></script>
+</body>
+</html>

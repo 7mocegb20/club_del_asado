@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Club del Asado - Home</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="titulo-logo">
+        <h1>Club del Asado</h1>
+        <img src="img/logo.png" alt="Logo Club del Asado" class="logo">
+      </div>
+    </header>
+
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="empresa.html">EMPRESA</a>
+      <a href="productos.html">PRODUCTOS</a>
+      <a href="oferta.html">OFERTA DEL MES</a>
+      <a href="localizacion.html">LOCALIZACIÓN</a>
+      <a href="contacto.html">CONTACTO</a>
+      <a href="noticias.html">NOTICIAS</a>
+      <a href="clima.html">CLIMA</a>
+    </nav>
+    <section class="contacto">
+      <h2>Contáctanos</h2>
+      <form id="formContacto">
+        <div class="campo">
+          <label for="nombre">Nombre:</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+        </div>
+
+        <div class="campo">
+          <label for="email">Correo:</label>
+          <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje:</label>
+          <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-enviar">📩 Enviar mensaje</button>
+      </form>
+      <p id="respuesta" class="mensaje-respuesta"></p>
+    </section>
+  <script src="js/contacto.js"></script>
+  <footer>
+    <div class="footer-container">
+      <p>© 2025 Club del Asado - Todos los derechos reservados</p>
+      <p>📞 0984443336 | 📧 <a href="mailto:fher-2003@hotmail.com">fher-2003@hotmail.com</a></p>
+      <p>
+        Síguenos en 
+        <a href="https://www.instagram.com" target="_blank">
+          <img src="img/instagram.jpg" alt="Instagram" class="icono-red" width="17">
+        </a>
+      </p>
+    </div>
+  </footer>
+</body>
